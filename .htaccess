@@ -1,0 +1,15 @@
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^(config|install)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block direct access to includes
+RewriteEngine On
+RewriteRule ^includes/ - [F,L]
+
+# PHP settings
+php_value session.cookie_httponly 1
+php_value session.use_strict_mode 1
